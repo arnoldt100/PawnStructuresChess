@@ -1,0 +1,62 @@
+\documentclass[12]{book}
+\usepackage{skak}
+\usepackage{xskak}
+\usepackage{float}
+\usepackage{caption} % Required for \caption* (no figure number)
+\xskakset{style=UF}
+
+\usepackage{titlesec}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}% Clears all default header and footer fields
+\fancyhead[L]{\parbox[t]{0.8\textwidth}{\raggedright\leftmark}}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{32pt} % Increases header height to prevent warnings
+\fancyfoot[C]{\thepage}   % Page number in the center footer
+
+
+
+% Defining the global figure counter.
+\newcounter{figurecnt}
+\setcounter{figurecnt}{0}
+
+% Defining a command to label a figure.
+\newcommand{\lfigure}{
+    \addtocounter{figurecnt}{1}}
+\xskaknewpgninfo[no]{initialfigure}
+
+% Define an xskakcomment command
+\renewcommand\xskakcomment[1]{{\itshape #1}}%
+
+% Def a shortcut for a apostrophe.
+\newcommand{\apos}{\textquotesingle{}}
+
+% Defining the global game counter
+\newcounter{gamecnt}
+\setcounter{gamecnt}{1}
+\newcommand{\lgamecnt}{
+{\large\textbf{\thegamecnt}}
+\addtocounter{gamecnt}{1}
+\bigskip}
+
+%opening
+\title{Notes on Pawn Structure Chess}
+\author{Arnold Tharrington}
+\date{\today}
+
+
+\begin{document}
+\maketitle
+
+\frontmatter
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+
+\input{Introduction/introduction.tex}
+\backmatter
+
+\end{document}
