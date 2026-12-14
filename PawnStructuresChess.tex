@@ -17,28 +17,39 @@
 
 
 
+% Defining the global game counter.
+\newcounter{gamecnt}
+\setcounter{gamecnt}{0}
+
+% Defining a command to increment the game counter.
+\newcommand{\lgame}{
+    \addtocounter{gamecnt}{1}}
+\xskaknewpgninfo[no]{initialgame}
+
 % Defining the global figure counter.
 \newcounter{figurecnt}
 \setcounter{figurecnt}{0}
 
-% Defining a command to label a figure.
+% Defining a command to increment the figure counter.
 \newcommand{\lfigure}{
     \addtocounter{figurecnt}{1}}
 \xskaknewpgninfo[no]{initialfigure}
+
+
+% Defining the global study counter.
+\newcounter{studycnt}
+\setcounter{studycnt}{0}
+
+% Defining a command to increment the study counter.
+\newcommand{\lstudy}{
+    \addtocounter{studycnt}{1}}
+\xskaknewpgninfo[no]{studycnt}
 
 % Define an xskakcomment command
 \renewcommand\xskakcomment[1]{{\itshape #1}}%
 
 % Def a shortcut for a apostrophe.
 \newcommand{\apos}{\textquotesingle{}}
-
-% Defining the global game counter
-\newcounter{gamecnt}
-\setcounter{gamecnt}{1}
-\newcommand{\lgamecnt}{
-{\large\textbf{\thegamecnt}}
-\addtocounter{gamecnt}{1}
-\bigskip}
 
 %opening
 \title{Notes on Pawn Structure Chess}
@@ -57,6 +68,8 @@
 \mainmatter
 
 \input{Introduction/introduction.tex}
+\input{Maroczy_Bind/maroczy_bind.tex}
+\input{Study_Solutions/study_solutions.tex}
 \backmatter
 
 \end{document}
